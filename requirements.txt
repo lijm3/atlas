@@ -1,0 +1,17 @@
+# atlas — Python 依赖
+#
+# Python >= 3.10（需要新版 dataclass / typing 特性 + PyWebView 兼容）。已在 3.12 验证。
+# 安装：
+#   pip install -r requirements.txt                          # 必需（含桌面壳）
+#   pip install -r requirements.txt -r requirements-dev.txt  # 含测试 + 打包工具
+
+# === 核心依赖（REPL 模式必需） ===
+requests>=2.28
+python-dotenv>=1.0
+PyYAML>=6.0          # 加载 roles/<name>/role.yml
+paramiko>=3.4        # SSH 远程主机支持（utils/ssh_client.py 用）
+
+# === 桌面壳依赖（MVP Week 2 起；装上不冲突 REPL 模式） ===
+pywebview>=5.0
+fastapi>=0.110
+uvicorn[standard]>=0.27

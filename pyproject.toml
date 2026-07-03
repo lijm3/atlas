@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas"
+version = "0.1.0"
+description = "桌面多角色 Agent 平台 — MVP（coding 角色：编程 + 架构 + DevOps）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "atlas team" },
+]
+keywords = ["agent", "llm", "anthropic", "coding-assistant", "desktop"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+    "requests>=2.28",
+    "python-dotenv>=1.0",
+    "PyYAML>=6.0",
+    "paramiko>=3.4",
+    # 桌面壳依赖（MVP Week 2 起需要）
+    "pywebview>=5.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "tiktoken>=0.5",
+    "pyinstaller>=6.0",
+]
+
+# CLI 入口（待 main.py 暴露 cli() 函数后启用）
+# [project.scripts]
+# atlas = "main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "agents*",
+    "config*",
+    "core*",
+    "managers*",
+    "tools*",
+    "utils*",
+    "roles*",
+]
+exclude = ["tests*", "docs*", "skills*", "hooks*", "images*", "scripts*"]

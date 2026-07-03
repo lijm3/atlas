@@ -1,0 +1,45 @@
+# ===== 环境变量与密钥（含真实 token，严禁提交）=====
+.env
+config/.env
+*.bak
+.env.dist
+.env.dist.bak
+
+# ===== Python 缓存 =====
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# ===== 依赖目录 =====
+node_modules/
+**/node_modules/
+
+# ===== 构建产物（dist 内含打包出的 .env，务必排除）=====
+build/
+dist/
+frontend/dist/
+
+# ===== 日志 =====
+*.log
+.logs/
+
+# ===== 运行时状态目录 =====
+.tasks/
+.team/known_hosts
+.team/config.json
+.team/inbox/
+.transcripts/
+.schedules/
+
+# ===== 数据库 =====
+.gena.db
+.gena.db-shm
+.gena.db-wal
+
+# ===== IDE / 本地配置 =====
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/.claude_trusted
